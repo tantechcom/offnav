@@ -1,0 +1,330 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.uid == '5ZYW6SJrEjV8ENkA0MyG1nYoOP22';
+    }
+
+    function userPlan(data) {
+      return data.get('plan', 'amateur');
+    }
+
+    function authedUserCity() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid))
+        .data.get('cityId', '');
+    }
+
+    function userDocPlan() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid))
+        .data.get('plan', 'amateur');
+    }
+
+    function eventCity(eventId) {
+      return get(/databases/$(database)/documents/publicEvents/$(eventId))
+        .data.get('cityId', '');
+    }
+
+    function eventStatus(eventId) {
+      return get(/databases/$(database)/documents/publicEvents/$(eventId))
+        .data.get('status', 'published');
+    }
+
+    function canReadByCity(docCity) {
+      return request.auth != null
+        && docCity != ''
+        && authedUserCity() != ''
+        && docCity == authedUserCity();
+    }
+
+    function hasActiveRouteShare(routeId) {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/routes/$(routeId)/sharedWith/$(request.auth.uid))
+        && (
+          get(/databases/$(database)/documents/routes/$(routeId)/sharedWith/$(request.auth.uid)).data.get('expiresAt', null) == null
+          || get(/databases/$(database)/documents/routes/$(routeId)/sharedWith/$(request.auth.uid)).data.expiresAt > request.time
+        );
+    }
+
+    function canReadRoute(routeId, data) {
+      return isAdmin()
+        || data.get('ownerUid', '') == request.auth.uid
+        || data.get('visibility', 'city') == 'all'
+        || ((data.get('visibility', 'city') == 'city' || data.get('visibility', '') == 'public')
+            && canReadByCity(data.get('cityId', '')))
+        || hasActiveRouteShare(routeId);
+    }
+
+    function hasEventGuestAccess(eventId) {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/publicEvents/$(eventId)/guestAccess/$(request.auth.uid));
+    }
+
+    match /users/{userId} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+
+      allow create: if request.auth != null && request.auth.uid == userId
+        && userPlan(request.resource.data) == 'amateur';
+
+      allow update: if request.auth != null && request.auth.uid == userId
+        && userPlan(request.resource.data) == userPlan(resource.data);
+
+      allow delete: if false;
+
+      match /vehicles/{vehicleId} {
+        allow read, write: if request.auth != null && request.auth.uid == userId;
+      }
+
+      match /downloadedCourses/{courseId} {
+        allow read, write: if request.auth != null && request.auth.uid == userId;
+      }
+
+      match /myCourses/{courseId} {
+        allow read, write: if request.auth != null && request.auth.uid == userId;
+      }
+
+      match /sharedRoutes/{routeId} {
+        allow read, write: if request.auth != null && request.auth.uid == userId;
+      }
+
+      match /invitedEvents/{eventId} {
+        allow read, write: if request.auth != null && request.auth.uid == userId;
+      }
+
+      match /creditedDrafts/{draftId} {
+        allow read, create: if request.auth != null && request.auth.uid == userId;
+      }
+    }
+
+    match /courses/{courseId} {
+      allow read: if request.auth != null;
+      allow write: if isAdmin();
+    }
+
+    match /routeSharePasses/{passCode} {
+      allow read: if request.auth != null;
+
+      allow create: if request.auth != null
+        && request.resource.data.ownerUid == request.auth.uid;
+
+      allow update: if request.auth != null
+        && (
+          isAdmin()
+          || resource.data.ownerUid == request.auth.uid
+          || (!resource.data.get('revoked', false)
+              && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['usedCount']))
+        );
+
+      allow delete: if request.auth != null
+        && (isAdmin() || resource.data.ownerUid == request.auth.uid);
+    }
+
+    match /eventInviteCodes/{code} {
+      allow read: if request.auth != null;
+
+      allow create: if request.auth != null
+        && (isAdmin() || request.resource.data.organizerUid == request.auth.uid);
+
+      allow update, delete: if request.auth != null
+        && (isAdmin() || resource.data.organizerUid == request.auth.uid);
+    }
+
+    match /routes/{routeId} {
+      allow read: if request.auth != null
+        && canReadRoute(routeId, resource.data);
+
+      allow create: if request.auth != null
+        && (isAdmin()
+          || (request.resource.data.ownerUid == request.auth.uid
+            && request.resource.data.get('cityId', '') == authedUserCity()
+            && authedUserCity() != '')
+          || (request.resource.data.get('type', '') == 'event'
+            && request.resource.data.get('approvedByUid', '') == request.auth.uid)
+          || (request.resource.data.get('type', '') == 'catalog'
+            && request.resource.data.get('ownerUid', '') == 'catalog'
+            && request.resource.data.get('visibility', '') == 'all'
+            && request.resource.data.get('likeCount', 0) == 0));
+
+      allow update: if request.auth != null
+        && (isAdmin()
+          || (resource.data.ownerUid == request.auth.uid
+            && request.resource.data.ownerUid == resource.data.ownerUid
+            && request.resource.data.get('cityId', '') == resource.data.get('cityId', ''))
+          || resource.data.get('approvedByUid', '') == request.auth.uid
+          || (canReadRoute(routeId, resource.data)
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likeCount'])));
+
+      allow delete: if request.auth != null
+        && (
+          isAdmin()
+          || resource.data.ownerUid == request.auth.uid
+          || resource.data.get('approvedByUid', '') == request.auth.uid
+        );
+
+      match /sharedWith/{guestUid} {
+        allow read: if request.auth != null
+          && (
+            isAdmin()
+            || request.auth.uid == guestUid
+            || get(/databases/$(database)/documents/routes/$(routeId)).data.ownerUid == request.auth.uid
+          );
+
+        allow create, update: if request.auth != null
+          && (
+            isAdmin()
+            || request.auth.uid == guestUid
+            || get(/databases/$(database)/documents/routes/$(routeId)).data.ownerUid == request.auth.uid
+          );
+
+        allow delete: if request.auth != null
+          && (
+            isAdmin()
+            || request.auth.uid == guestUid
+            || get(/databases/$(database)/documents/routes/$(routeId)).data.ownerUid == request.auth.uid
+          );
+      }
+
+      match /likes/{likeUid} {
+        allow read: if request.auth != null
+          && canReadRoute(routeId, get(/databases/$(database)/documents/routes/$(routeId)).data);
+
+        allow create: if request.auth != null
+          && request.auth.uid == likeUid
+          && canReadRoute(routeId, get(/databases/$(database)/documents/routes/$(routeId)).data)
+          && request.resource.data.keys().hasOnly(['createdAt']);
+
+        allow delete: if request.auth != null && request.auth.uid == likeUid;
+      }
+
+      match /comments/{commentId} {
+        allow read: if request.auth != null
+          && canReadRoute(routeId, get(/databases/$(database)/documents/routes/$(routeId)).data);
+
+        allow create: if request.auth != null
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.keys().hasAll(['uid', 'displayName', 'text', 'createdAt'])
+          && request.resource.data.text is string
+          && request.resource.data.text.size() > 0
+          && request.resource.data.text.size() <= 800;
+
+        allow update, delete: if request.auth != null
+          && (isAdmin() || resource.data.uid == request.auth.uid);
+      }
+    }
+
+    match /publicEvents/{eventId} {
+      allow read: if request.auth != null
+        && (
+          isAdmin()
+          || resource.data.get('organizerUid', '') == request.auth.uid
+          || canReadByCity(resource.data.get('cityId', ''))
+          || hasEventGuestAccess(eventId)
+        );
+
+      allow create: if request.auth != null
+        && userDocPlan() == 'professional'
+        && request.resource.data.organizerUid == request.auth.uid
+        && request.resource.data.get('cityId', '') == authedUserCity()
+        && authedUserCity() != ''
+        && request.resource.data.get('status', '') == 'published'
+        && request.resource.data.keys().hasAll([
+          'title', 'description', 'organizerUid', 'organizerName',
+          'startAt', 'createdAt', 'cityId', 'status', 'meetLat', 'meetLng',
+          'amenitiesShopping', 'amenitiesFuel'
+        ]);
+
+      allow update: if request.auth != null
+        && (isAdmin()
+          || (resource.data.organizerUid == request.auth.uid
+            && request.resource.data.organizerUid == resource.data.organizerUid
+            && request.resource.data.get('cityId', '') == resource.data.get('cityId', '')));
+
+      allow delete: if request.auth != null
+        && (isAdmin() || resource.data.organizerUid == request.auth.uid);
+
+      match /guestAccess/{guestUid} {
+        allow read, create, update: if request.auth != null
+          && (isAdmin() || request.auth.uid == guestUid);
+
+        allow delete: if request.auth != null
+          && (
+            isAdmin()
+            || request.auth.uid == guestUid
+            || get(/databases/$(database)/documents/publicEvents/$(eventId)).data.organizerUid == request.auth.uid
+          );
+      }
+
+      match /attendees/{attendeeId} {
+        allow read: if request.auth != null
+          && (isAdmin()
+            || hasEventGuestAccess(eventId)
+            || (eventCity(eventId) != ''
+              && authedUserCity() != ''
+              && eventCity(eventId) == authedUserCity()));
+
+        allow create: if request.auth != null
+          && request.auth.uid == attendeeId
+          && eventStatus(eventId) == 'published'
+          && (isAdmin()
+            || hasEventGuestAccess(eventId)
+            || (eventCity(eventId) != ''
+              && authedUserCity() != ''
+              && eventCity(eventId) == authedUserCity()))
+          && request.resource.data.keys().hasOnly(['joinedAt', 'displayName']);
+
+        allow delete: if request.auth != null && request.auth.uid == attendeeId;
+
+        allow update: if false;
+      }
+    }
+
+    match /eventRooms/{roomId} {
+      allow read: if request.auth != null;
+
+      allow create: if request.auth != null
+        && request.resource.data.leaderUid == request.auth.uid;
+
+      allow update: if request.auth != null
+        && (
+          isAdmin()
+          || resource.data.leaderUid == request.auth.uid
+          || request.resource.data.diff(resource.data).affectedKeys()
+              .hasOnly(['memberUids', 'memberNames', 'updatedAt'])
+        );
+
+      allow delete: if request.auth != null
+        && (isAdmin() || resource.data.leaderUid == request.auth.uid);
+    }
+
+    match /eventDrafts/{draftId} {
+      allow read: if request.auth != null
+        && (
+          isAdmin()
+          || resource.data.ownerUid == request.auth.uid
+          || resource.data.leaderUid == request.auth.uid
+        );
+
+      allow create: if request.auth != null
+        && request.resource.data.ownerUid == request.auth.uid;
+
+      allow update, delete: if request.auth != null
+        && (
+          isAdmin()
+          || resource.data.ownerUid == request.auth.uid
+          || resource.data.leaderUid == request.auth.uid
+        );
+    }
+
+    match /publicPins/{pinId} {
+      allow read: if request.auth != null
+        && (isAdmin() || canReadByCity(resource.data.get('cityId', '')));
+
+      allow create: if request.auth != null
+        && request.resource.data.approvedByUid == request.auth.uid;
+
+      allow update, delete: if request.auth != null
+        && (isAdmin() || resource.data.approvedByUid == request.auth.uid);
+    }
+  }
+}

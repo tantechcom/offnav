@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "6934176105",
+    "project_id": "offnav-9c214",
+    "storage_bucket": "offnav-9c214.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:6934176105:android:bfc05e69f3f86fa4835df8",
+        "android_client_info": {
+          "package_name": "com.mycompany.offnav"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyANVWbKE40y-wJQFzpvQxval8soHKw-hMI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:6934176105:android:5b3787ae5c04158f835df8",
+        "android_client_info": {
+          "package_name": "com.offnav.offnav"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyANVWbKE40y-wJQFzpvQxval8soHKw-hMI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
