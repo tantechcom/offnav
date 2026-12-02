@@ -59,6 +59,8 @@ dev_dependencies:
 
 # The following section is specific to Flutter packages.
 flutter:
+  # google_mobile_ads CocoaPods yolu; SPM ile webview çözümlemesi kırılıyor (Flutter 3.44+).
+  disable-swift-package-manager: true
 
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in

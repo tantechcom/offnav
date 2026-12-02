@@ -1,5 +1,5 @@
 # Generated for CocoaPods — Google Maps ve diğer iOS eklentileri için gerekli.
-platform :ios, '14.0'
+platform :ios, '15.0'
 
 ENV['COCOAPODS_DISABLE_STATS'] = 'true'
 
@@ -29,6 +29,10 @@ flutter_ios_podfile_setup
 target 'Runner' do
   use_frameworks!
   use_modular_headers!
+
+  # google_mobile_ads podspec → webview_flutter_wkwebview; CocoaPods trunk'ta yok (Flutter eklentisi).
+  # SPM açıkken çözümleme bozulabiliyor; yerel symlink yolu zorunlu.
+  pod 'webview_flutter_wkwebview', :path => '.symlinks/plugins/webview_flutter_wkwebview/darwin'
 
   flutter_install_all_ios_pods File.dirname(File.realpath(__FILE__))
 end

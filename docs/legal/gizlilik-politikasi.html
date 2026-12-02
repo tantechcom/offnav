@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OffNav — Gizlilik Politikası</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --text: #1a1a1a;
+      --muted: #555;
+      --bg: #fff;
+      --border: #e0e0e0;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --text: #f0f0f0;
+        --muted: #aaa;
+        --bg: #121212;
+        --border: #333;
+      }
+    }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      max-width: 44rem;
+      margin: 0 auto;
+      padding: 1.25rem 1.5rem 3rem;
+      color: var(--text);
+      background: var(--bg);
+    }
+    h1 { font-size: 1.5rem; margin-bottom: 0.25rem; }
+    .meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 2rem; }
+    h2 { font-size: 1.1rem; margin-top: 1.75rem; border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+    p, li { font-size: 0.95rem; }
+    ul { padding-left: 1.25rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin: 0.75rem 0; }
+    th, td { border: 1px solid var(--border); padding: 0.5rem; text-align: left; vertical-align: top; }
+    th { background: color-mix(in srgb, var(--border) 40%, transparent); }
+    a { color: #0b57d0; }
+    code { font-size: 0.85em; }
+  </style>
+</head>
+<body>
+  <h1>OffNav Gizlilik Politikası</h1>
+  <p class="meta">
+    Son güncelleme: 1 Aralık 2026<br />
+    Uygulama: <strong>OffNav</strong> (Android paket adı: <code>com.offnav.offnav</code>)
+  </p>
+
+  <p>
+    Bu Gizlilik Politikası, <strong><!-- VERİ SORUMLUSU ADI / TİCARİ UNVAN --></strong>
+    (“OffNav”, “biz”) tarafından sunulan OffNav mobil uygulaması ve ilgili hizmetler kapsamında
+    kişisel verilerin nasıl işlendiğini açıklar. 6698 sayılı Kişisel Verilerin Korunması Kanunu
+    (“KVKK”) ve ilgili mevzuat uyarınca hazırlanmıştır.
+  </p>
+
+  <h2>1. Veri sorumlusu ve iletişim</h2>
+  <p>
+    Veri sorumlusu: <strong><!-- VERİ SORUMLUSU ADI / TİCARİ UNVAN --></strong><br />
+    Adres: <!-- ADRES (isteğe bağlı) --><br />
+    E-posta: <a href="mailto:<!-- DESTEK E-POSTA -->"><!-- DESTEK E-POSTA --></a>
+    <!-- İsteğe bağlı: KVKK başvuruları için aynı e-posta veya ayrı KVKK e-postası -->
+  </p>
+
+  <h2>2. İşlediğimiz veriler</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Kategori</th>
+        <th>Örnek veriler</th>
+        <th>Nereden</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Hesap</td>
+        <td>E-posta, kullanıcı kimliği (UID), görünen ad, profil fotoğrafı (varsa), şehir tercihi</td>
+        <td>Kayıt / profil düzenleme, Firebase Authentication</td>
+      </tr>
+      <tr>
+        <td>Konum</td>
+        <td>GPS koordinatları, kayıt sırasında rota noktaları; anlık konum (kayıt/takip/SOS özellikleri)</td>
+        <td>Cihaz sensörleri; yalnızca izin verdiğinizde ve ilgili özelliği kullandığınızda</td>
+      </tr>
+      <tr>
+        <td>İçerik</td>
+        <td>Kayıtlı rotalar, işaretler (POI), yorumlar, beğeniler, etkinlik ve paylaşım bilgileri</td>
+        <td>Uygulama içi oluşturma ve senkronizasyon</td>
+      </tr>
+      <tr>
+        <td>Garaj</td>
+        <td>Araç tipi, lastik/ekipman bilgileri (sizin girdiğiniz alanlar)</td>
+        <td>Garaj ekranı</td>
+      </tr>
+      <tr>
+        <td>Cihaz ve kullanım</td>
+        <td>Cihaz modeli, işletim sistemi, uygulama sürümü, çökme/hata kayıtları (varsa), reklam kimliği</td>
+        <td>Uygulama çalışırken; reklam SDK’ları</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>
+    Hassas nokta içeren rotaları “özel” veya kısıtlı görünürlük modlarında saklamayı seçebilirsiniz;
+    yine de yüklediğiniz içerikten siz sorumlusunuz.
+  </p>
+
+  <h2>3. Verileri hangi amaçlarla işliyoruz?</h2>
+  <ul>
+    <li>Hesap oluşturma, oturum açma ve profil yönetimi</li>
+    <li>GPS rota kaydı, takip, checkpoint ve harita özelliklerinin çalışması</li>
+    <li>Rotanın ve etkinliğin keşfedilmesi, paylaşım kodları ve ekip davetleri</li>
+    <li>Garaj–rota uyumu gibi bilgilendirici öneriler</li>
+    <li>Topluluk özellikleri (yorum, beğeni, etkinlik katılımı)</li>
+    <li>Güvenlik, kötüye kullanım önleme ve hizmet kalitesi</li>
+    <li>Ücretsiz sürümde reklam gösterimi (Google AdMob)</li>
+    <li>Yasal yükümlülükler</li>
+  </ul>
+
+  <h2>4. Hukuki sebepler (KVKK md. 5 ve 6)</h2>
+  <ul>
+    <li><strong>Sözleşmenin ifası:</strong> Hizmetin sunulması (hesap, rota kaydı, senkronizasyon)</li>
+    <li><strong>Açık rıza:</strong> Konum, bildirim ve (gerektiğinde) reklam kişiselleştirmesi gibi izinlere dayalı işlemler</li>
+    <li><strong>Meşru menfaat:</strong> Güvenlik, dolandırıcılık önleme, temel analitik — temel haklarınıza zarar vermemek kaydıyla</li>
+    <li><strong>Hukuki yükümlülük:</strong> Yetkili mercilerin talepleri</li>
+  </ul>
+
+  <h2>5. Konum verileri</h2>
+  <ul>
+    <li>Konum izni olmadan kayıt/takip özellikleri çalışmaz.</li>
+    <li>Android’de rota kaydı sırasında ön plan bildirimi gösterilir; konum bu süreçte iz çizgisi oluşturmak için işlenir.</li>
+    <li>Kaydı durdurduğunuzda veya oturumu kapattığınızda sürekli kayıt amaçlı işleme sona erer (cihazınızda kalan yerel taslaklar ayrıca silinebilir).</li>
+    <li>SOS/konum paylaşımı gibi özellikler yalnızca sizin başlattığınız işlemlerde anlık konum kullanır.</li>
+  </ul>
+
+  <h2>6. Üçüncü taraflar ve aktarım</h2>
+  <p>
+    Veriler, hizmeti sunmak için aşağıdaki türde altyapı ve sağlayıcılarla paylaşılabilir
+    (sunucuları yurt dışında, özellikle ABD/Avrupa’da bulunabilir):
+  </p>
+  <ul>
+    <li><strong>Google Firebase</strong> (Kimlik doğrulama, Firestore veritabanı) —
+      <a href="https://firebase.google.com/support/privacy" rel="noopener">Firebase Gizlilik</a></li>
+    <li><strong>Google Haritalar / Maps SDK</strong> — harita görüntüleme</li>
+    <li><strong>Google AdMob</strong> — reklam; reklam kimliği ve cihaz bilgisi işlenebilir —
+      <a href="https://policies.google.com/privacy" rel="noopener">Google Gizlilik Politikası</a></li>
+  </ul>
+  <p>
+    Yurt dışına aktarımda KVKK md. 9 kapsamındaki uygun güvenceler (standart sözleşmeler, aydınlatma, rıza vb.)
+    dikkate alınır.
+  </p>
+
+  <h2>7. Saklama süresi</h2>
+  <ul>
+    <li>Hesap ve bulutta senkronize içerikler: hesabınız açık olduğu sürece; hesap silme talebinde makul süre içinde silinir veya anonimleştirilir.</li>
+    <li>Paylaşım kodları ve süreli davetler: kodda belirtilen süre veya iptal sonrası.</li>
+    <li>Yerel cihaz verileri: uygulama içinden veya uygulama kaldırılınca silinebilir.</li>
+    <li>Yasal zorunluluk gerektiren kayıtlar ilgili mevzuat süresince saklanabilir.</li>
+  </ul>
+
+  <h2>8. Güvenlik</h2>
+  <p>
+    Verileri yetkisiz erişime karşı korumak için uygun teknik ve idari tedbirler uygularız
+    (ör. iletişimde şifreleme, sunucu tarafı erişim kuralları). Hiçbir sistem %100 güvenli değildir.
+  </p>
+
+  <h2>9. Haklarınız (KVKK md. 11)</h2>
+  <p>
+    Kişisel verilerinizle ilgili olarak; işlenip işlenmediğini öğrenme, bilgi talep etme,
+    düzeltme, silme, işlemeyi kısıtlama, itiraz ve veri taşınabilirliği (teknik olarak mümkün olduğu ölçüde)
+    haklarına sahipsiniz. Taleplerinizi
+    <a href="mailto:<!-- DESTEK E-POSTA -->"><!-- DESTEK E-POSTA --></a>
+    adresine iletebilirsiniz; yasal süreler içinde yanıt verilir.
+  </p>
+  <p>
+    Şikâyetleriniz için Kişisel Verileri Koruma Kurumu’na (<a href="https://www.kvkk.gov.tr" rel="noopener">kvkk.gov.tr</a>) başvurabilirsiniz.
+  </p>
+
+  <h2>10. Çocuklar</h2>
+  <p>
+    Hizmet, 13 yaşın altındaki çocuklara yönelik değildir. Bilerek bu yaş grubundan veri toplamıyoruz.
+    Böyle bir durum fark edilirse verileri silmek için bizimle iletişime geçin.
+  </p>
+
+  <h2>11. Reklam ve izleme tercihleri</h2>
+  <p>
+    Reklamlar Google AdMob üzerinden sunulabilir. Cihazınızın reklam kimliği ayarlarından kişiselleştirilmiş
+    reklamları kısıtlayabilirsiniz (Android: Ayarlar → Google → Reklamlar).
+  </p>
+
+  <h2>12. Değişiklikler</h2>
+  <p>
+    Bu politikayı güncelleyebiliriz. Güncel metin bu sayfada yayımlanır; önemli değişikliklerde
+    uygulama veya mağaza üzerinden bilgilendirme yapılabilir.
+  </p>
+
+  <p class="meta">
+    Hizmet kullanımına ilişkin şartlar için
+    <a href="./hizmet-sartlari.html">Hizmet Şartlarımıza</a> bakınız.
+  </p>
+</body>
+</html>

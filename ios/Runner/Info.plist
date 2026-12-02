@@ -5,7 +5,7 @@
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
 	<key>GMSApiKey</key>
-	<string></string>
+	<string>$(GMS_API_KEY)</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Haritada konumunuzu göstermek ve rota izini kaydetmek için gereklidir.</string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
